@@ -1,0 +1,382 @@
+/* ===================================================
+   ARON HENRIQUEZ — Minimal personal site
+   Inspired by dsre.dev / PaperMod aesthetic
+   White bg, dark text, blue accents, pure typography
+=================================================== */
+
+:root {
+  --bg:        #ffffff;
+  --bg-code:   #f6f8fa;
+  --text:      #1a1a1a;
+  --text-muted:#6b7280;
+  --text-light:#9ca3af;
+  --border:    #e5e7eb;
+  --blue:      #2563eb;
+  --blue-dim:  #dbeafe;
+  --nav-h:     56px;
+  --max-w:     720px;
+  --font:      'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+/* =====================
+   LAYOUT
+===================== */
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =====================
+   NAV
+===================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+}
+.site-nav .wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-logo {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.site-logo:hover { text-decoration: none; color: var(--blue); }
+.nav-menu {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+.nav-menu a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--text);
+  text-decoration: none;
+}
+/* mobile toggle */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-burger span {
+  display: block;
+  width: 20px; height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* =====================
+   PAGE WRAPPER
+===================== */
+.page {
+  padding: 3.5rem 0 5rem;
+}
+
+/* =====================
+   HOME HERO — text only
+===================== */
+.home-intro {
+  padding: 4rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.home-intro h1 {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.home-intro p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 580px;
+  margin-bottom: 1.25rem;
+}
+.home-intro p:last-child { margin-bottom: 0; }
+.home-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+.home-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.home-links a:hover { color: var(--blue); text-decoration: none; }
+
+/* =====================
+   HOME SECTIONS
+===================== */
+.home-section {
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.home-section:last-child {
+  border-bottom: none;
+}
+.home-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+.home-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+.home-section p,
+.home-section li {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Experience list on home */
+.exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-list-item { display: grid; grid-template-columns: 160px 1fr; gap: 1rem; }
+.exp-list-meta {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  padding-top: 3px;
+  line-height: 1.5;
+}
+.exp-list-meta strong {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.exp-list-body {}
+.exp-list-body strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 2px;
+}
+.exp-list-body span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Blog list on home */
+.post-list { display: flex; flex-direction: column; gap: 1.75rem; }
+.post-item {}
+.post-item-meta {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+.post-item a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+}
+.post-item a:hover { color: var(--blue); text-decoration: none; }
+.post-item p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* =====================
+   PROSE PAGES (about, curriculo, blog posts)
+===================== */
+.prose h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.prose-meta {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.prose h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 2.5rem 0 0.75rem;
+}
+.prose h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 1.75rem 0 0.5rem;
+}
+.prose p {
+  font-size: 0.975rem;
+  color: #374151;
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+}
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li {
+  font-size: 0.975rem;
+  color: #374151;
+  line-height: 1.8;
+  margin-bottom: 0.3rem;
+}
+.prose strong { color: var(--text); }
+.prose a { color: var(--blue); }
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+/* CV-style bold name + italic date */
+.prose .cv-entry {
+  margin-bottom: 1.75rem;
+}
+.prose .cv-entry p:first-child {
+  margin-bottom: 0.25rem;
+}
+
+/* Back link */
+.back-link {
+  display: inline-block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+.back-link:hover { color: var(--blue); text-decoration: none; }
+
+/* =====================
+   BLOG LIST PAGE
+===================== */
+.blog-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.blog-page-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.blog-page-item:first-child { padding-top: 0; }
+.blog-page-item-meta {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+.blog-page-item a {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+  margin-bottom: 5px;
+}
+.blog-page-item a:hover { color: var(--blue); text-decoration: none; }
+.blog-page-item p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* =====================
+   FOOTER
+===================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.site-footer p {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+.site-footer a {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.site-footer a:hover { color: var(--blue); text-decoration: none; }
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 600px) {
+  .nav-menu {
+    display: none;
+    position: fixed;
+    inset: var(--nav-h) 0 0 0;
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem 24px;
+    gap: 1.5rem;
+    z-index: 40;
+    border-top: 1px solid var(--border);
+  }
+  .nav-menu.open { display: flex; }
+  .nav-menu a { font-size: 1.1rem; }
+  .nav-burger { display: flex; }
+  .exp-list-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  .site-footer .wrap { flex-direction: column; align-items: flex-start; }
+}

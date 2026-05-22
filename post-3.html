@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A/B testing: doing it right vs doing it fast · Aron Henriquez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="wrap">
+      <a href="../index.html" class="site-logo">aronhenriquez.dev</a>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../experience.html">Experience</a></li>
+        <li><a href="../blog.html" class="active">Blog</a></li>
+      </ul>
+      <button class="nav-burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="wrap prose">
+
+      <a href="../blog.html" class="back-link">← Blog</a>
+
+      <h1>A/B testing: doing it right vs doing it fast</h1>
+      <p class="prose-meta">March 2025 · 5 min read · Aron Henriquez</p>
+
+      <p>
+        Almost every marketing team I've worked with claims they "do A/B testing." And they do — technically. They split audiences, they compare variants, they look at which one performed better. But very few of them are actually learning anything. They're generating results, not insights.
+      </p>
+
+      <h2>Why most tests don't teach you anything</h2>
+
+      <p>The patterns I see most often:</p>
+      <ul>
+        <li><strong>Testing too many things at once.</strong> If you change the subject line, the CTA, and the send time simultaneously, you don't know which change drove the result.</li>
+        <li><strong>Stopping too early.</strong> The test "wins" after two days with a 52% vs 48% open rate. That's not statistically significant — it's noise.</li>
+        <li><strong>Optimizing for the wrong metric.</strong> A higher open rate doesn't always mean better performance. If your goal is conversion, measure conversion.</li>
+        <li><strong>Testing without a hypothesis.</strong> If you don't know what you're trying to learn before you start, you'll rationalize any result after the fact.</li>
+      </ul>
+
+      <h2>The one rule that changes everything</h2>
+
+      <p>
+        Start with a hypothesis. Not "let's test two subject lines and see what wins" — that's not a hypothesis, that's a coin flip with more steps. A real hypothesis sounds like: "We believe that using the user's first name in the subject line will increase open rates because it feels more personal and relevant in a crowded inbox."
+      </p>
+      <p>
+        When you have a hypothesis, you know what you're testing and why. You can design the test properly. And when you have results, you can actually interpret them — not just declare a winner.
+      </p>
+
+      <h2>Statistical significance isn't optional</h2>
+
+      <p>Before you run a test, decide:</p>
+      <ul>
+        <li>What's your minimum detectable effect? How big does the difference need to be to actually matter to your business?</li>
+        <li>What's your required confidence level? (Typically 95%.)</li>
+        <li>What sample size do you need to reach significance at those levels?</li>
+      </ul>
+      <p>
+        Run the test until you hit that sample size. Not until Monday. Not until the end of the week. Until the math says you can trust the result.
+      </p>
+
+      <h2>Build a learning library</h2>
+
+      <p>
+        The best CRM teams I know treat their test results like a library. Every test gets documented: the hypothesis, the setup, the results, the interpretation, and what was done with the finding. Over time, this becomes one of the most valuable assets in your marketing operation. You stop re-learning the same lessons. You build on what worked.
+      </p>
+
+      <hr />
+      <p style="font-size: 0.875rem; color: var(--text-muted);">
+        Disagree with any of this? Good — I'd love to hear a different perspective. Find me on <a href="https://www.linkedin.com/in/aronhenriquez-crm-lifecycle/" target="_blank" rel="noopener">LinkedIn</a>.
+      </p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2025 Aron Henriquez · Rio de Janeiro, Brazil</p>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="../about.html">About</a>
+        <a href="../experience.html">Experience</a>
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/aronhenriquez-crm-lifecycle/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
